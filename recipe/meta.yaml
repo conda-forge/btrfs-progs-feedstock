@@ -11,12 +11,13 @@ source:
       - 0001-Install-udev-rules-inside-prefix.patch
 
 build:
-  number: 0
+  number: 1
   skip: true  # [not linux]
 
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - autoconf >=2.60
     - automake
     - make
@@ -26,7 +27,6 @@ requirements:
     # # Needs libudev >=190 which is not available on Centos 6.
     # # On Centos 7 it is provided by systemd-devel.
     # # - {{ cdt('libudev-devel') }}
-    # # - sysroot_linux-64 >=2.17
     # # - {{ cdt('systemd-devel') }}
   host:
     - e2fsprogs-libs
